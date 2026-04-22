@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users</title>
+
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+          <div class="left-section">
+            <h2 class="title">Users</h2>
+
+            <button data-add-btn class="btn btn-primary">
+              <i data-lucide="plus"></i>
+              <span>Add user</span>
+            </button>
+          </div>
+
+          <div class="actions">
+            <div class="search-wrapper">
+              <i data-lucide="search" class="icon-search"></i>
+              <input
+                data-search-input
+                type="text"
+                placeholder="Search..."
+                class="search-input"
+              />
+            </div>
+
+            <div data-filter-container class="dropdown">
+              <button data-filter-btn class="btn dropdown-btn">
+                <i data-lucide="list-filter"></i>
+                <span>Filter</span>
+                <i data-lucide="chevron-down" class="chevron"></i>
+              </button>
+
+              <div class="dropdown-menu">
+                <div class="dropdown-item" data-filter-value="all">All</div>
+                <div
+                  class="dropdown-item"
+                  data-filter-value="Frontend Developer"
+                >
+                  Frontend
+                </div>
+                <div
+                  class="dropdown-item"
+                  data-filter-value="Backend Developer"
+                >
+                  Backend
+                </div>
+              </div>
+            </div>
+
+            <div data-sort-container class="dropdown">
+              <button data-sort-btn class="btn dropdown-btn">
+                <i data-lucide="list-ordered"></i>
+                <span>Sort by</span>
+                <i data-lucide="chevron-down" class="chevron"></i>
+              </button>
+
+              <div class="dropdown-menu">
+                <div class="dropdown-item" data-sort-value="name">Name</div>
+                <div class="dropdown-item" data-sort-value="position">
+                  Position
+                </div>
+                <div class="dropdown-item" data-sort-value="activity">
+                  Last activity
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLE -->
+        <table class="table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Last activity</th>
+              <th>Position</th>
+              <th>Activity</th>
+            </tr>
+          </thead>
+
+          <tbody data-tbody-container></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EDIT USER MODAL -->
+    <div data-edit-modal class="modal-overlay" id="modal">
+      <div class="modal">
+        <h3>Edit user</h3>
+
+        <div class="modal-content">
+          <label>
+            Avatar URL
+            <input data-edit-avatar type="text" id="edit-avatar" />
+          </label>
+
+          <label>
+            Name
+            <input data-edit-name type="text" id="edit-name" />
+          </label>
+
+          <label>
+            Email
+            <input data-edit-email type="text" id="edit-email" />
+          </label>
+
+          <label>
+            Position
+            <input data-edit-position type="text" id="edit-position" />
+          </label>
+        </div>
+
+        <div data-edit-actions class="modal-actions">
+          <button class="btn btn-danger" id="delete-btn">Delete user</button>
+
+          <div class="right-actions">
+            <button class="btn" id="cancel-btn">Cancel</button>
+            <button class="btn btn-primary" id="save-btn">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD USER MODAL -->
+    <div data-add-modal class="modal-overlay" id="add-modal">
+      <div class="modal">
+        <h3>Add user</h3>
+
+        <div class="modal-content">
+          <label>
+            Avatar URL
+            <input
+              data-add-avatar
+              type="text"
+              id="add-avatar"
+              placeholder="https://..."
+            />
+          </label>
+
+          <label>
+            Name
+            <input
+              data-add-name
+              type="text"
+              id="add-name"
+              placeholder="John Doe"
+            />
+          </label>
+
+          <label>
+            Email
+            <input
+              data-add-email
+              type="text"
+              id="add-email"
+              placeholder="john@gmail.com"
+            />
+          </label>
+
+          <label>
+            Position
+            <input
+              data-add-position
+              type="text"
+              id="add-position"
+              placeholder="Frontend Dev"
+            />
+          </label>
+        </div>
+
+        <div data-add-actions class="modal-actions">
+          <div></div>
+
+          <div class="right-actions">
+            <button data-add-cancel-btn class="btn" id="add-cancel">
+              Cancel
+            </button>
+            <button data-add-save-btn class="btn btn-primary" id="add-save">
+              Create
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <template data-user-template>
+      <tr class="user-row">
+        <td>
+          <div data-avatar-and-name-container class="user">
+            <img
+              data-user-avatar
+              class="avatar"
+              src="https://i.pravatar.cc/40?img=12"
+            />
+            <div data-user-name class="name">John Doe</div>
+          </div>
+        </td>
+        <td data-user-email class="email">john.doe@gmail.com</td>
+        <td data-user-activity>2 hours ago</td>
+        <td>
+          <span class="position-badge" data-user-position>
+            Frontend Developer
+          </span>
+        </td>
+        <td data-edit-btn>
+          <button class="edit-btn">Edit</button>
+          <button class="delete-btn">Delete</button>
+        </td>
+      </tr>
+    </template>
+
+    <script type="module" src="./JS/app.js"></script>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
